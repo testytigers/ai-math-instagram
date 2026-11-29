@@ -5,7 +5,8 @@
 // Instagram downloads each image from this PUBLIC repo's raw URL, so the slides must be committed as JPEG.
 //
 // Env:
-//   IG_TOKEN          Instagram access token (GitHub secret; from Meta's app dashboard → "Generate token")
+//   IG_TOKEN          Instagram access token (GitHub secret): a system-user token from Unified login (never expires) or an Instagram-login token
+//   IG_USER_ID        Instagram account ID (GitHub variable, optional; found automatically when possible)
 //   IG_TOKEN_EXPIRES  YYYY-MM-DD the token expires (GitHub variable, optional; used for the reminder)
 //   POST_TIME         HH:MM Morocco time (GitHub variable, optional; default 13:30)
 //   FORCE=1 / DRY_RUN=1 / POST=N   manual runs (same as the LinkedIn scheduler)
@@ -16,8 +17,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LEDGER = path.join(ROOT, 'posted.json');
 const TZ = 'Africa/Casablanca';
-const API = 'https://graph.instagram.com' + (process.env.IG_API_VERSION ? '/' + process.env.IG_API_VERSION : '');
-const { IG_TOKEN, IG_TOKEN_EXPIRES, FORCE, DRY_RUN, POST, GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
+const { IG_TOKEN, IG_TOKEN_EXPIRES, IG_USER_ID, FORCE, DRY_RUN, POST, GITHUB_TOKEN, GITHUB_REPOSITORY } = process.env;
+// Instagram-login tokens start with "IG" and use graph.instagram.com; Facebook / Unified-login
+// (system-user) tokens start with "EAA" and use graph.facebook.com. Same media endpoints on both.
+const HOST = (IG_TOKEN || '').startsWith('IG') ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
+const API = HOST + '/' + (process.env.IG_API_VERSION || 'v23.0');
 const [PH, PM] = (process.env.POST_TIME || '13:30').split(':').map(Number);
 const RAW = process.env.RAW_BASE || `https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main`;
 const log = (...a) => console.log(...a);
@@ -76,9 +80,8 @@ const slides = fs.readdirSync(dir).filter((f) => /^slide-\d+\.jpg$/.test(f)).sor
 if (slides.length < 2 || slides.length > 10) fail(`post-${id} has ${slides.length} JPEG slides; a carousel needs 2–10.`);
 const caption = fs.readFileSync(path.join(dir, 'caption.txt'), 'utf8').trim();
 
-const me = await ig('GET', `${API}/me`, { fields: 'user_id,username' });
-const user = me.user_id || me.id;
-log(`Posting as @${me.username} · post ${n} · ${slides.length} slides`);
+const { user, username } = await findAccount();
+log(`Posting as @${username} (${user}) · post ${n} · ${slides.length} slides`);
 
 // 1) one container per slide
 const children = [];
@@ -104,6 +107,23 @@ log(`✅ Posted ${n}: ${info.permalink || pub.id}`);
 if (!POST) ledger.last = n;
 ledger.history.push({ post: n, date: today, id: pub.id, url: info.permalink || '' });
 fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 2) + '\n');
+
+async function findAccount() {
+  if (HOST.includes('instagram.com')) {
+    const me = await ig('GET', `${API}/me`, { fields: 'user_id,username' });
+    return { user: me.user_id || me.id, username: me.username };
+  }
+  if (IG_USER_ID) {
+    const a = await ig('GET', `${API}/${IG_USER_ID}`, { fields: 'id,username' });
+    return { user: a.id, username: a.username };
+  }
+  // No IG_USER_ID: look for an Instagram account the token can reach
+  const pages = await ig('GET', `${API}/me/accounts`, { fields: 'instagram_business_account{id,username}' }).catch(() => ({}));
+  const found = (pages.data || []).map((p) => p.instagram_business_account).filter(Boolean);
+  if (found.length === 1) return { user: found[0].id, username: found[0].username };
+  if (found.length > 1) fail(`The token reaches several Instagram accounts (${found.map((a) => '@' + a.username + ' = ' + a.id).join(', ')}). Set the IG_USER_ID variable to the right ID.`);
+  fail('Could not find the Instagram account automatically. Set the IG_USER_ID variable (Business Settings → Accounts → Instagram accounts → your account → ID).');
+}
 
 async function remind(days) {
   const msg = days < 0 ? 'has EXPIRED' : `expires in ${days} day(s)`;

@@ -40,6 +40,7 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_TOKEN_EXPIRES: ${{ vars.IG_TOKEN_EXPIRES }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
           IG_API_VERSION: ${{ vars.IG_API_VERSION }}
           POST_TIME: ${{ vars.POST_TIME }}
           GITHUB_TOKEN: ${{ github.token }}
