@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Parameters
+2. Hyperparameters
+3. Epoch
+4. Batch
+5. Batch Size
+
+Next post: Learning Rate, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

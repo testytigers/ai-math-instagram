@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Optimization
+2. Gradient Descent
+3. Backpropagation
+4. Weights
+5. Bias
+
+Next post: Parameters, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

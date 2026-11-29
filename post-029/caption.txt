@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Pruning
+2. Sparsity
+3. Sparse Training
+4. Dense Training
+5. Gradient
+
+Next post: Gradient Accumulation, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

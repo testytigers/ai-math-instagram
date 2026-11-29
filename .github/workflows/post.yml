@@ -1,0 +1,57 @@
+name: Post to Instagram
+
+# Every day at POST_TIME Morocco time (default 13:30). Morocco is UTC+1 most of the year and UTC+0 during Ramadan,
+# so it runs at 12:30, 13:30 and 14:45 UTC; the script checks the Morocco clock and posts once a day.
+# If you change the POST_TIME variable, change these cron times to match.
+on:
+  schedule:
+    - cron: '30 12 * * *'
+    - cron: '30 13 * * *'
+    - cron: '45 14 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'test = prepare the carousel but do not publish · now = publish the next post now'
+        type: choice
+        options: [test, now]
+        default: test
+      post:
+        description: 'Optional: a specific post number (does not move the queue, leave empty normally)'
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Post the next carousel
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TOKEN_EXPIRES: ${{ vars.IG_TOKEN_EXPIRES }}
+          IG_API_VERSION: ${{ vars.IG_API_VERSION }}
+          POST_TIME: ${{ vars.POST_TIME }}
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'test' && '1' || '' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          POST: ${{ inputs.post }}
+        run: node scheduler/post.mjs
+      - name: Save progress
+        run: |
+          if ! git diff --quiet posted.json; then
+            git config user.name "ai-math-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Posted $(node -p "require('./posted.json').history.at(-1).post")" posted.json
+            git push
+          fi

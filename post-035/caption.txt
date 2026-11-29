@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Non-trainable Parameters
+2. Parameter Count
+3. Model Size
+4. Dense Model
+5. Sparse Model
+
+Next post: Active Parameters, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

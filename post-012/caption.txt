@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. GPT (Generative Pre-trained Transformer)
+2. Encoder
+3. Decoder
+4. Encoder-Decoder Architecture
+5. Autoregressive Model
+
+Next post: Causal Language Model, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

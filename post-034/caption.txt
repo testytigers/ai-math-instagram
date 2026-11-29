@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Data Contamination
+2. Scaling Laws
+3. Compute-Optimal Training
+4. Chinchilla Scaling Laws
+5. Trainable Parameters
+
+Next post: Non-trainable Parameters, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

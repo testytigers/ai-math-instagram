@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Rotary Positional Embedding (RoPE)
+2. ALiBi
+3. Feed-Forward Network (FFN)
+4. Multi-Layer Perceptron (MLP)
+5. Activation Function
+
+Next post: ReLU, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

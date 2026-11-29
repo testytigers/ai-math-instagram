@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Time to First Token (TTFT)
+2. Time Per Output Token (TPOT)
+3. Inter-Token Latency (ITL)
+4. Time to First Byte (TTFB)
+5. Tokens Per Second (TPS)
+
+Next post: Prompt Processing, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

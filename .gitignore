@@ -1,0 +1,7 @@
+# Only JPEG slides, captions and the scheduler go to GitHub (this repo is PUBLIC: Instagram downloads the images from it).
+*.png
+*.pdf
+slides.html
+pdf-pages.html
+state.json
+.DS_Store

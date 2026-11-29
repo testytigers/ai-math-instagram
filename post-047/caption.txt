@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Group-wise Quantization
+2. Block-wise Quantization
+3. Lossy Compression
+4. Lossless Compression
+5. Quantization Trade-off
+
+Next post: Compression Ratio, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath

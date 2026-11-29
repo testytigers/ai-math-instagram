@@ -1,0 +1,14 @@
+AI is moving fast. One word a day keeps you ahead of it.
+
+Today’s 5 AI keywords, explained in plain English (swipe through 👉):
+
+1. Model Depth
+2. Model Width
+3. Architecture Configuration
+4. Supervised Fine-Tuning (SFT)
+5. Instruction Tuning
+
+Next post: Preference Tuning, and more. Follow so you don’t miss it.
+Every word explained free: https://getaimath.com/dictionary/
+
+#AI #ArtificialIntelligence #LearnAI #AILiteracy #TheAIMath
