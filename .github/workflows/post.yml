@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'test = prepare the carousel but do not publish · now = publish the next post now'
+        description: 'test = prepare the carousel but do not publish · now = publish the next post now · auto = what the daily trigger uses (posts only in the time window, once a day)'
         type: choice
-        options: [test, now]
+        options: [test, now, auto]
         default: test
       post:
         description: 'Optional: a specific post number (does not move the queue, leave empty normally)'
@@ -33,6 +33,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # always the newest ledger, so two runs in a row can never post the same carousel
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -45,7 +47,7 @@ jobs:
           POST_TIME: ${{ vars.POST_TIME }}
           GITHUB_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'test' && '1' || '' }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'now' && '1' || '' }}
           POST: ${{ inputs.post }}
         run: node scheduler/post.mjs
       - name: Save progress
