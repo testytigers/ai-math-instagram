@@ -8,7 +8,7 @@
 //   IG_TOKEN          Instagram access token (GitHub secret): a system-user token from Unified login (never expires) or an Instagram-login token
 //   IG_USER_ID        Instagram account ID (GitHub variable, optional; found automatically when possible)
 //   IG_TOKEN_EXPIRES  YYYY-MM-DD the token expires (GitHub variable, optional; used for the reminder)
-//   POST_TIME         HH:MM Morocco time (GitHub variable, optional; default 13:30)
+//   POST_TIME         HH:MM Morocco time (GitHub variable, optional; default 16:00)
 //   FORCE=1 / DRY_RUN=1 / POST=N   manual runs (same as the LinkedIn scheduler)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +22,7 @@ const { IG_TOKEN, IG_TOKEN_EXPIRES, IG_USER_ID, FORCE, DRY_RUN, POST, GITHUB_TOK
 // (system-user) tokens start with "EAA" and use graph.facebook.com. Same media endpoints on both.
 const HOST = (IG_TOKEN || '').startsWith('IG') ? 'https://graph.instagram.com' : 'https://graph.facebook.com';
 const API = HOST + '/' + (process.env.IG_API_VERSION || 'v23.0');
-const [PH, PM] = (process.env.POST_TIME || '13:30').split(':').map(Number);
+const [PH, PM] = (process.env.POST_TIME || '16:00').split(':').map(Number);
 const RAW = process.env.RAW_BASE || `https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main`;
 const log = (...a) => console.log(...a);
 const fail = (msg) => { console.error(`::error::${msg}`); process.exit(1); };

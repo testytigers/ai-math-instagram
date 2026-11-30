@@ -1,6 +1,6 @@
 # The AI Math · Instagram auto-poster
 
-Posts one English carousel a day at **13:30 Morocco time**, from `post-001` to `post-136`.
+Posts one English carousel a day at **16:00 Morocco time**, from `post-001` to `post-136`.
 
 - `post-NNN/` holds the slide JPEGs and `caption.txt`. Instagram downloads the slides from this repo, so it must stay **public**.
 - `posted.json` records what was posted. The bot updates it after each post.

@@ -1,13 +1,13 @@
 name: Post to Instagram
 
-# Every day at POST_TIME Morocco time (default 13:30). Morocco is UTC+1 most of the year and UTC+0 during Ramadan,
-# so it runs at 12:30, 13:30 and 14:45 UTC; the script checks the Morocco clock and posts once a day.
+# Every day at POST_TIME Morocco time (default 16:00). Morocco is UTC+1 most of the year and UTC+0 during Ramadan,
+# so it runs at 15:00, 16:00 and 17:15 UTC; the script checks the Morocco clock and posts once a day.
 # If you change the POST_TIME variable, change these cron times to match.
 on:
   schedule:
-    - cron: '30 12 * * *'
-    - cron: '30 13 * * *'
-    - cron: '45 14 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 16 * * *'
+    - cron: '15 17 * * *'
   workflow_dispatch:
     inputs:
       mode:
